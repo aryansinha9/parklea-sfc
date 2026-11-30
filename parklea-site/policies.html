@@ -14,6 +14,7 @@
 <script src="image-slot.js"></script>
 <script type="module" src="js/cms.js"></script>
 <script type="module" src="js/forms.js"></script>
+<script type="module" src="js/newsletter.js"></script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -85,7 +86,7 @@
         <a href="sponsors#become-a-sponsor">Become a Sponsor</a>
       </div>
     </div>
-    <a href="http://www.parkleasfc.com.au/401/login.php?redirect=/psfc-shop.html" target="_blank" rel="noopener">Shop</a>
+    <a href="shop">Shop</a>
     <span class="nav-cta is-disabled" role="link" aria-disabled="true" title="Registrations open again next season."><span>Register</span></span>
   </div>
   <button class="nav-menu-btn" id="menuToggle" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -142,7 +143,7 @@
         <a href="sponsors#become-a-sponsor">Become a Sponsor</a>
       </div>
     </div>
-    <a href="http://www.parkleasfc.com.au/401/login.php?redirect=/psfc-shop.html" class="mm-link" target="_blank" rel="noopener">Shop</a>
+    <a href="shop" class="mm-link">Shop</a>
     <span class="mobile-cta is-disabled" role="link" aria-disabled="true" title="Registrations open again next season.">Register</span>
   </div>
 </div>
@@ -214,8 +215,7 @@
       <div class="footer-brand">
         <h4>Parklea<br/>SFC.</h4>
         <p>Parklea Reserve, NSW · Football club since 1977. Premier members and juniors welcome.</p>
-        <form class="footer-news" id="newsletterForm" data-w3f data-w3f-status="button"
-              data-w3f-subject="Newsletter signup — parkleasfc.com.au">
+        <form class="footer-news" id="newsletterForm" data-newsletter data-status="button">
           <input type="email" name="email" placeholder="your@email.com" aria-label="Email" required />
           <input type="checkbox" name="botcheck" class="w3f-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <button type="submit">Subscribe</button>
