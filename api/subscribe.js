@@ -86,8 +86,18 @@ module.exports = async function handler(req, res) {
 
     const detail = await r.text().catch(() => '');
     console.error(`[subscribe] Brevo responded ${r.status}: ${detail}`);
+    // Pass Brevo's own error code/message back (it never contains the key) so a
+    // misconfigured template or sender can be diagnosed from the browser.
+    let brevo = {};
+    try { brevo = JSON.parse(detail); } catch { /* not JSON */ }
     const status = r.status === 400 ? 400 : 502;
-    return res.status(status).json({ ok: false, error: status === 400 ? 'rejected' : 'upstream' });
+    return res.status(status).json({
+      ok: false,
+      error: status === 400 ? 'rejected' : 'upstream',
+      brevoStatus: r.status,
+      brevoCode: typeof brevo.code === 'string' ? brevo.code.slice(0, 60) : undefined,
+      brevoMessage: typeof brevo.message === 'string' ? brevo.message.slice(0, 300) : undefined,
+    });
   } catch (err) {
     console.error('[subscribe] Brevo request failed:', err);
     return res.status(502).json({ ok: false, error: 'upstream' });

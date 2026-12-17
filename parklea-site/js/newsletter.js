@@ -65,7 +65,7 @@ async function submit(form) {
     });
     const json = await res.json().catch(() => ({}));
     if (!res.ok || !json.ok) {
-      const err = new Error(json.error || `HTTP ${res.status}`);
+      const err = new Error([json.error || `HTTP ${res.status}`, json.brevoMessage].filter(Boolean).join(': '));
       err.code = json.error;
       throw err;
     }
@@ -74,7 +74,9 @@ async function submit(form) {
     if (btn) flashButton(btn, label, original, 'Check your inbox');
   } catch (err) {
     console.error('[newsletter] signup failed:', err);
-    const invalid = err.code === 'invalid_email' || err.code === 'rejected';
+    // Only our own format check means the visitor typed something wrong; a
+    // Brevo rejection is almost always a setup problem on the club's side.
+    const invalid = err.code === 'invalid_email';
     setStatus(form, 'error', invalid ? MESSAGES.invalid : MESSAGES.fail);
     if (btn) flashButton(btn, label, original, 'Try again');
   }
